@@ -39,6 +39,17 @@ services:
       db:
         condition: service_healthy
 
+  angular:
+    container_name: angular
+    build:
+      context: ./angular
+      args:
+        API_URL: $API_URL
+    ports:
+      - 8080:80
+    depends_on:
+      - express
+
 volumes:
   postgres_data:
 
