@@ -16,6 +16,17 @@ const pool = new Pool({
 
 app.use(express.json());
 
+// CORS : autorise le front Angular (origine différente) à appeler l'API depuis le navigateur
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', '*');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
 // Route de base pour vérifier que l'API fonctionne
 app.get('/', (req, res) => {
   res.json({ message: "API ERP opérationnelle !" });
